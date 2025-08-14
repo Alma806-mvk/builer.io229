@@ -102,7 +102,7 @@ import {
 import GlobalErrorHandlers from "./src/components/GlobalErrorHandlers";
 import AppStateManager from "./src/components/AppStateManager";
 import GenerationHandlers from "./src/components/GenerationHandlers";
-import SidebarNavigation from "./src/components/SidebarNavigation";
+import NewLeftSidebar from "./src/components/layout/NewLeftSidebar";
 import useScreenSize from "./src/hooks/useScreenSize";
 import MobileBottomNavigation from "./src/components/mobile/MobileBottomNavigation";
 import MobileHeader from "./src/components/mobile/MobileHeader";
@@ -12951,15 +12951,8 @@ ${strategyPlan.ctaStrategy.engagementCTAs.slice(0, 3).join(", ")}
       <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex">
         {/* Desktop Sidebar - Hidden on Mobile */}
         <div className="desktop-only">
-          <SidebarNavigation
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            user={user}
-            onExpandedChange={setSidebarExpanded}
-            tabStates={tabStates}
-            userPlan={userPlan}
-            isPremium={isPremium}
-          />
+          {/* New Sidebar */}
+          <NewLeftSidebar activeTab={activeTab as any} setActiveTab={setActiveTab as any} />
         </div>
 
         {/* Mobile Header */}
@@ -12977,126 +12970,16 @@ ${strategyPlan.ctaStrategy.engagementCTAs.slice(0, 3).join(", ")}
 
         {/* Main content area */}
         <div className="flex-1 flex flex-col">
-        <header className={`bg-slate-900/98 backdrop-blur-xl border-b border-slate-700/20 fixed left-0 right-0 z-50 desktop-only transition-all duration-300 ease-out ${
-          headerVisible ? 'top-0 translate-y-0 shadow-xl shadow-black/5' : '-top-16 -translate-y-full shadow-none'
-        }`}>
-          <div className="max-w-screen-2xl mx-auto px-6 h-16 flex items-center justify-between">
-            {/* Logo - 8-Figure Standard */}
-            <div className="flex items-center space-x-4 min-w-0 flex-shrink-0">
-              <div className="flex items-center space-x-3 group cursor-pointer">
-                <div className="relative">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F64ff045265d44798a3091f704fc3d25a%2F233e717aa17f46c180d3e8a805cd77d4?format=webp&width=800"
-                    alt="CreateGen Studio"
-                    className="w-8 h-8 rounded-lg flex-shrink-0 transition-transform duration-200 group-hover:scale-105"
-                  />
-                  <div className="absolute -inset-1 bg-gradient-to-r from-sky-400/20 to-purple-400/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10" />
-                </div>
-                <div className="hidden sm:block">
-                  <h1 className="text-lg font-semibold tracking-tight">
-                    <span className="bg-gradient-to-r from-sky-400 to-purple-400 bg-clip-text text-transparent">
-                      CreateGen
-                    </span>
-                    <span className="text-slate-100 ml-1.5">Studio</span>
-                  </h1>
-                </div>
-              </div>
-            </div>
-
-            {/* Global Search - 8-Figure Pattern */}
-            <div className="flex-1 max-w-lg mx-8">
-              <div className="relative group">
-                <button
-                  onClick={() => {
-                    const event = new KeyboardEvent('keydown', {
-                      key: 'k',
-                      metaKey: true,
-                      ctrlKey: true,
-                      bubbles: true
-                    });
-                    document.dispatchEvent(event);
-                  }}
-                  className="w-full flex items-center px-4 py-2.5 bg-slate-800/40 hover:bg-slate-700/60 border border-slate-600/30 hover:border-slate-500/50 rounded-xl transition-all duration-200 group/search focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500/50"
-                  title="Search everything (⌘K)"
-                >
-                  <svg className="w-4 h-4 text-slate-400 group-hover/search:text-slate-300 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                  </svg>
-                  <span className="text-slate-400 text-sm font-medium group-hover/search:text-slate-300 transition-colors ml-3 truncate">
-                    Search tools, generate content...
-                  </span>
-                  <div className="ml-auto flex items-center space-x-1.5 px-2.5 py-1 bg-slate-700/50 group-hover/search:bg-slate-600/60 rounded-lg transition-colors flex-shrink-0">
-                    <span className="text-xs text-slate-400 font-semibold">⌘</span>
-                    <span className="text-xs text-slate-400 font-semibold">K</span>
-                  </div>
-                </button>
-                <div className="absolute inset-0 bg-gradient-to-r from-sky-500/5 to-purple-500/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 -z-10" />
-              </div>
-            </div>
-
-            {/* Actions - 8-Figure Pattern */}
-            <div className="flex items-center space-x-3 min-w-0 flex-shrink-0">
-              {/* Credits - Clean Display */}
-              {user && (
-                <div data-tour="credits-display" className="hidden sm:flex items-center px-3 py-1.5 bg-slate-800/60 hover:bg-slate-700/60 border border-slate-600/30 rounded-lg transition-all duration-200 cursor-pointer group">
-                  <HeaderCreditDisplay />
-                </div>
-              )}
-
-              {/* Dev Controls - Development Only */}
-              {process.env.NODE_ENV === 'development' && (
-                <div className="hidden lg:block">
-                  <HeaderDevControls userPlan={userPlan} setUserPlan={setUserPlan} refreshBilling={refreshBilling} />
-                </div>
-              )}
-
-              {/* User Menu - Premium Design */}
-              {user && (
-                <div className="relative">
-                  <button
-                    onClick={() => setShowUserMenu(!showUserMenu)}
-                    className="flex items-center space-x-3 px-3 py-2 bg-slate-800/60 hover:bg-slate-700/70 border border-slate-600/30 hover:border-slate-500/50 rounded-xl transition-all duration-200 group focus:ring-2 focus:ring-sky-500/20"
-                  >
-                    <div className="relative">
-                      <UserIcon className="h-5 w-5 text-slate-300 group-hover:text-slate-200 transition-colors" />
-                      <div className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-slate-800 transition-colors ${
-                        isPremium ? 'bg-amber-400' : 'bg-green-400'
-                      }`} />
-                    </div>
-                    <div className="hidden sm:flex flex-col items-start min-w-0">
-                      <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors truncate max-w-32">
-                        {user.displayName || user.email?.split("@")[0] || "User"}
-                      </span>
-                      <span className={`text-xs font-medium transition-colors ${
-                        isPremium ? 'text-amber-400' : 'text-slate-400'
-                      }`}>
-                        {isPremium
-                          ? `${userPlan.charAt(0).toUpperCase() + userPlan.slice(1)}`
-                          : billingInfo?.status === "active"
-                            ? "Pro"
-                            : "Free"}
-                      </span>
-                    </div>
-                    <ProfessionalChevronDownIcon className={`h-3 w-3 text-slate-400 group-hover:text-slate-300 transition-all duration-200 ${
-                      showUserMenu ? 'rotate-180' : 'rotate-0'
-                    }`} />
-                  </button>
-                </div>
-              )}
-
-              {/* Sign In/Join - Clean CTA */}
-              {!user && (
-                <button
-                  onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center space-x-2 px-4 py-2.5 bg-gradient-to-r from-sky-600 to-purple-600 hover:from-sky-500 hover:to-purple-500 text-white rounded-xl font-medium text-sm transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-[1.02] focus:ring-2 focus:ring-sky-500/20"
-                >
-                  <PlusCircleIcon className="h-4 w-4" />
-                  <span>Join CreateGen</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </header>
+        <AppHeader
+          user={user}
+          showUserMenu={showUserMenu}
+          setShowUserMenu={setShowUserMenu}
+          billingInfo={billingInfo}
+          onSignInClick={handleSignInClick}
+          onNavigateToBilling={() => onNavigateToBilling?.()}
+          onNavigateToAccount={() => onNavigateToAccount?.()}
+          onSignOut={handleSignOut}
+        />
 
         {/* User menu overlay */}
         {user && showUserMenu && (
