@@ -44,6 +44,7 @@ import OnboardingManager from "./components/OnboardingManager";
 import FeedbackWidget from "./components/FeedbackWidget";
 import EnhancedThemeToggle from "./components/EnhancedThemeToggle";
 import FloatingThemePanel from "./components/FloatingThemePanel";
+import HeaderDevControls from "./components/HeaderDevControls";
 import FloatingAIAssistant from "./components/FloatingAIAssistant";
 import { UserContext } from "./services/intelligentAIAssistantService";
 
@@ -826,6 +827,13 @@ function AppContent() {
         userPlan={billingInfo?.subscription?.planId || "free"}
         isVisible={user || showAppDirectly} // Only show for authenticated users or in demo mode
       />
+
+      {/* Dev Controls - moved to bottom-left to avoid top navbar conflicts */}
+      {import.meta.env.DEV && (
+        <div className="fixed left-4 bottom-4 z-50 desktop-only">
+          <HeaderDevControls refreshBilling={refreshBilling} />
+        </div>
+      )}
 
       {/* Free Credits Popup for anonymous users */}
       <FreeCreditsPopup
